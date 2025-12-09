@@ -1,0 +1,1702 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 爱的告白 - 简单而真挚</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            primary: '#FF6B8B',
+                            secondary: '#A288E3',
+                            accent: '#FFD93D',
+                            light: '#FFF5F7',
+                            dark: '#5D4B8E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .bg-gradient-soft {
+                background: linear-gradient(135deg, #FFF5F7 0%, #F0F4FF 100%);
+            }
+            .bg-gradient-love {
+                background: linear-gradient(135deg, #FF6B8B 0%, #A288E3 100%);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FF6B8B, #A288E3);
+            border-radius: 3px;
+        }
+        
+        /* 页面过渡动画 */
+        .page {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 浮动元素 */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-delay-1 {
+            animation-delay: 1s;
+        }
+        .floating-delay-2 {
+            animation-delay: 2s;
+        }
+        
+        /* 爱心形状 */
+        .heart {
+            position: relative;
+            width: 20px;
+            height: 18px;
+            transform: rotate(-45deg);
+            margin: 0 10px;
+        }
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF6B8B;
+        }
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        .heart:after {
+            top: 0;
+            left: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gradient-soft min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center justify-center space-x-3">
+                    <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center animate-pulse shadow-md">
+                        <i class="fa fa-heart text-love-primary text-xl"></i>
+                    </div>
+                    <div class="text-2xl font-display font-bold text-love-primary relative">
+                        一生一世的爱
+                        <div class="absolute -top-2 -right-8 w-6 h-6 bg-yellow-100 rounded-full flex items-center justify-center animate-bounce">
+                            <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center animate-pulse shadow-md" style="animation-delay: 0.5s;">
+                        <i class="fa fa-heart text-love-secondary text-xl"></i>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 font-medium">首页</button>
+                    <button onclick="showPage('countdown')" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 font-medium">爱情倒计时</button>
+                    <button onclick="showPage('healing')" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 font-medium">吵架解药馆</button>
+                    <button onclick="showPage('promise')" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 font-medium">爱的承诺</button>
+                    <button onclick="showPage('message')" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 font-medium">爱的留言</button>
+                </div>
+                <button class="md:hidden text-gray-600 text-xl" onclick="toggleMenu()">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <button onclick="showPage('home'); toggleMenu()" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 py-2 font-medium">首页</button>
+                <button onclick="showPage('countdown'); toggleMenu()" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 py-2 font-medium">爱情倒计时</button>
+                <button onclick="showPage('healing'); toggleMenu()" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 py-2 font-medium">吵架解药馆</button>
+                <button onclick="showPage('promise'); toggleMenu()" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 py-2 font-medium">爱的承诺</button>
+                <button onclick="showPage('message'); toggleMenu()" class="nav-btn text-gray-600 hover:text-love-primary transition-all-300 py-2 font-medium">爱的留言</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="pt-20">
+        <!-- 首页 -->
+        <section id="home" class="page active min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="container mx-auto px-6 text-center py-20">
+                <!-- 主标题 -->
+                <div class="max-w-4xl mx-auto animate-slide-up">
+                    <h1 class="text-[clamp(2.5rem,6vw,4rem)] font-display font-bold text-gray-800 mb-6 leading-tight">
+                        亲爱的 <span class="text-love-primary">Bebby</span>
+                    </h1>
+                    <p class="text-[clamp(1.1rem,3vw,1.5rem)] text-gray-600 mb-6 leading-relaxed max-w-2xl mx-auto">
+                        从遇见你的那一刻起，我的生命便有了新的意义。
+                        今天，我想对你说...
+                    </p>
+                    
+                    <!-- 爱情诗句 -->
+                    <div class="text-center mb-10">
+                        <div class="inline-block border-l-2 border-r-2 border-love-primary/30 px-8 py-4">
+                            <p class="text-love-primary italic text-lg mb-2" id="random-quote">"情不知所起，一往而深"</p>
+                            <p class="text-gray-500 text-sm" id="random-author">—— 汤显祖《牡丹亭》</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 主要按钮 -->
+                    <div class="flex justify-center mb-16">
+
+                    </div>
+                </div>
+                
+                <!-- 装饰元素 -->
+                <div class="relative">
+                    <div class="floating absolute top-10 left-1/4 w-16 h-16 bg-pink-100 rounded-full opacity-60"></div>
+                    
+                    <div class="floating floating-delay-2 absolute top-1/3 right-1/3 w-12 h-12 bg-blue-100 rounded-full opacity-60"></div>
+                </div>
+                
+                <!-- 滚动提示 -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                    <i class="fa fa-angle-down text-love-primary text-2xl"></i>
+                </div>
+            </div>
+        </section>
+        
+        
+
+        <!-- 爱情倒计时页面 -->
+        <section id="countdown" class="page hidden min-h-screen py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- 标题 -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-gray-800 mb-4">
+                            爱情<span class="text-love-primary">倒计时</span>
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            记录我们相爱的每一天，每一刻都值得珍惜
+                        </p>
+                    </div>
+                    
+                    <!-- 主要倒计时 -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 text-center">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">我们已经相爱</h3>
+                        <div class="flex justify-center space-x-4 mb-8">
+                            <div class="bg-love-primary/10 rounded-xl p-6 w-24">
+                                <div class="text-3xl font-bold text-love-primary" id="days-count">0</div>
+                                <div class="text-sm text-gray-600">天</div>
+                            </div>
+                            <div class="bg-love-primary/10 rounded-xl p-6 w-24">
+                                <div class="text-3xl font-bold text-love-primary" id="hours-count">0</div>
+                                <div class="text-sm text-gray-600">时</div>
+                            </div>
+                            <div class="bg-love-primary/10 rounded-xl p-6 w-24">
+                                <div class="text-3xl font-bold text-love-primary" id="minutes-count">0</div>
+                                <div class="text-sm text-gray-600">分</div>
+                            </div>
+                            <div class="bg-love-primary/10 rounded-xl p-6 w-24">
+                                <div class="text-3xl font-bold text-love-primary" id="seconds-count">0</div>
+                                <div class="text-sm text-gray-600">秒</div>
+                            </div>
+                        </div>
+                        <div class="text-gray-500" id="relationship-date">从 2022年6月1日 开始</div>
+                    </div>
+                    
+                    <!-- 重要日期 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">重要日期</h3>
+                        <div class="space-y-4" id="important-dates">
+                            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <div class="font-medium">第一次相遇</div>
+                                    <div class="text-sm text-gray-500">2022年6月1日</div>
+                                </div>
+                                <div class="text-love-primary font-semibold" id="first-meet-days">0天</div>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <div class="font-medium">确定关系</div>
+                                    <div class="text-sm text-gray-500">2022年9月20日</div>
+                                </div>
+                                <div class="text-love-primary font-semibold" id="relationship-days">0天</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 吵架解药馆页面 -->
+        <section id="healing" class="page hidden min-h-screen py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- 标题 -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-gray-800 mb-4">
+                            吵架<span class="text-love-primary">解药馆</span>
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            亲爱的，即使我们偶尔会争吵，那也是因为我们彼此在乎。
+                            这里有一些话，希望能在我们闹别扭的时候，给你一点温暖和力量。
+                        </p>
+                    </div>
+                    
+                    <!-- 解药语录 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="healing-quotes">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 时光相册页面 -->
+        <section id="gallery" class="page hidden min-h-screen py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <!-- 标题 -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-gray-800 mb-4">
+                            我们的<span class="text-love-primary">美好回忆</span>
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            每一张照片都记录着我们相爱的瞬间，每一个回忆都值得珍藏
+                        </p>
+                    </div>
+                    
+                    <!-- 上传区域 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 mb-12 text-center hover-scale">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">上传你们的照片</h3>
+                        
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer hover:border-love-primary transition-all-300" onclick="document.getElementById('photo-upload').click()">
+                            <input type="file" id="photo-upload" accept="image/*" multiple="" class="hidden">
+                            
+                            <div class="space-y-4">
+                                <i class="fa fa-cloud-upload text-4xl text-love-primary mb-4"></i>
+                                <p class="text-gray-700">点击或拖拽照片到这里</p>
+                                <p class="text-gray-500 text-sm">支持 JPG、PNG 格式</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 相册网格 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="photo-gallery">
+                        <!-- 示例照片1 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+                            <div class="relative aspect-[4/3] overflow-hidden">
+                                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/36745138d8ee4ec6beb85783df9754b6~tplv-a9rns2rl98-image.image?rcl=2025120917245669898FE814E56BD92200&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1767864314&amp;x-signature=ULpGzuz8gxy6aHNqXm4mLhrke4E%3D" alt="美好回忆" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-semibold text-gray-800 mb-1">第一次相遇</h4>
+                                <p class="text-sm text-gray-500">2023年夏天</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 示例照片2 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+                            <div class="relative aspect-[4/3] overflow-hidden">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ecc1296e68bc4336a1f5603e83401d3e~tplv-a9rns2rl98-image.image?rcl=2025120917203502FD27A3793B4DD9679F&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1767864058&amp;x-signature=zySXIi4C8zeWbkx4ZD%2FKp8Y9tj8%3D" alt="美好回忆" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-semibold text-gray-800 mb-1">海边漫步</h4>
+                                <p class="text-sm text-gray-500">2023年秋天</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 示例照片3 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+                            <div class="relative aspect-[4/3] overflow-hidden">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/53552706e4124063ac2a7883ce8117df~tplv-a9rns2rl98-image.image?rcl=2025120917203502FD27A3793B4DD9679F&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1767864070&amp;x-signature=L0AqIe1dL8EEcuT4R11%2F0HSV8Mw%3D" alt="美好回忆" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-semibold text-gray-800 mb-1">花海徜徉</h4>
+                                <p class="text-sm text-gray-500">2024年春天</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 爱的承诺页面 -->
+        <section id="promise" class="page hidden min-h-screen py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- 标题 -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-gray-800 mb-4">
+                            我对你的<span class="text-love-primary">爱的承诺</span>
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            这些是我对你的承诺，我会用一生去践行
+                        </p>
+                    </div>
+                    
+                    <!-- 承诺卡片 -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-12">
+                        <!-- 承诺1 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-heart text-love-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">永远爱你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远爱你，珍惜你，尊重你，无论顺境还是逆境。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 承诺2 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-star text-love-secondary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">支持你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远支持你的梦想和追求，做你最坚强的后盾。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 承诺3 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-shield text-blue-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">保护你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远保护你，照顾你，让你感受到安全和温暖。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 承诺4 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-leaf text-green-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">陪伴你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远陪伴你，分享生活的每一个美好瞬间。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 承诺5 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-sun-o text-yellow-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">理解你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远理解你，倾听你的心声，尊重你的想法。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 承诺6 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover-scale">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-diamond text-red-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">珍惜你</h3>
+                                    <p class="text-gray-600">
+                                        我承诺永远珍惜你，让你感受到被爱和被重视的幸福。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 爱的誓言 -->
+                    <div class="bg-gradient-love rounded-2xl shadow-xl p-8 md:p-12 text-center text-white hover-scale">
+                        <h3 class="text-2xl font-display font-bold mb-6">爱的誓言</h3>
+                        <p class="text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+                            在此许下爱的誓言：
+                            我将永远爱你，珍惜你，尊重你，支持你，保护你，陪伴你。
+                            无论顺境还是逆境，无论富裕还是贫穷，无论健康还是疾病，
+                            我都会一直陪在你身边，直到永远。
+                        </p>
+                        
+                        <div class="flex items-center justify-center space-x-4">
+                            <div class="h-px bg-white/50 flex-grow"></div>
+                            <div class="text-sm text-white/80">誓言</div>
+                            <div class="h-px bg-white/50 flex-grow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 爱的留言页面 -->
+        <section id="message" class="page hidden min-h-screen py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- 标题 -->
+                    <div class="text-center mb-12">
+                        <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-gray-800 mb-4">
+                            我们的<span class="text-love-primary">爱的留言板</span>
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            在这里写下你们想对彼此说的话，记录每一个心动瞬间
+                        </p>
+                    </div>
+                    
+                    <!-- 留言输入区 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 mb-12">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-3 text-sm font-medium">选择角色</label>
+                            <div class="flex space-x-4">
+                                <button onclick="selectRole('me')" class="flex-1 py-3 px-6 bg-love-primary text-white rounded-full font-medium hover:bg-love-primary/90 transition-all-300" id="role-me">
+                                    <i class="fa fa-heart mr-2"></i> Dison
+                                </button>
+                                <button onclick="selectRole('partner')" class="flex-1 py-3 px-6 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300 transition-all-300" id="role-partner">
+                                    <i class="fa fa-heart-o mr-2"></i> Bebby
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message-input" class="block text-gray-700 mb-3 text-sm font-medium">写下你此刻你想说的留言</label>
+                            <textarea id="message-input" rows="4" placeholder="亲爱的，我想对你说..." class="w-full px-4 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-love-primary focus:border-transparent resize-none"></textarea>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button onclick="addMessage()" class="bg-love-primary hover:bg-love-primary/90 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover-scale">
+                                <i class="fa fa-paper-plane mr-2"></i> 发送留言
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 留言列表 -->
+                    <div class="space-y-6" id="message-list">
+                        <!-- 示例留言 -->
+
+                        
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="bg-white py-8 border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+
+                <p class="text-gray-500 text-sm">
+                    愿天下有情人终成眷属
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 通知提示 -->
+    <div id="notification" class="fixed top-24 right-6 bg-white rounded-lg shadow-lg px-6 py-4 transform translate-x-full transition-transform duration-300 z-50 flex items-center space-x-3">
+        <div id="notification-icon"></div>
+        <span id="notification-text" class="text-gray-700"></span>
+    </div>
+    
+    <script>
+        // 丰富的现代安慰语录集合（100条）
+        const healingQuotes = [
+            { quote: "真正的爱情，不是永远不吵架，而是即使吵架了，也依然想要在一起。", author: "—— 爱情语录" },
+            { quote: "我们的争吵，就像暴风雨后的彩虹，让我们的感情更加绚烂。", author: "—— 暖心话语" },
+            { quote: "亲爱的，我知道我们现在有分歧，但我相信，我们的爱会战胜一切。", author: "—— 爱的告白" },
+            { quote: "每一次争吵，都是我们更了解彼此的机会。让我们好好沟通，好吗？", author: "—— 情感箴言" },
+            { quote: "我生气，是因为我在乎；我难过，是因为我害怕失去你。", author: "—— 真心告白" },
+            { quote: "爱情里没有输赢，只有谁更懂得珍惜。我选择珍惜我们的感情。", author: "—— 爱情智慧" },
+            { quote: "亲爱的，给我一个拥抱好吗？比起争吵，我更想感受你的温暖。", author: "—— 温暖告白" },
+            { quote: "我们来自不同的星球，但因为爱，我们愿意彼此理解和包容。", author: "—— 星际爱情" },
+            { quote: "争吵让我们看到彼此的棱角，但爱会慢慢把这些棱角磨成温柔的弧度。", author: "—— 爱的力量" },
+            { quote: "我不完美，你也不完美，但我们在一起就是完美的。", author: "—— 完美爱情" },
+            { quote: "亲爱的，让我们放下各自的坚持，牵起彼此的手，好吗？", author: "—— 牵手约定" },
+            { quote: "每一次的和好，都让我们的感情更加牢固。这一次，也会一样的。", author: "—— 和好誓言" },
+            { quote: "爱情需要磨合，争吵也是磨合的一部分。", author: "—— 爱情感悟" },
+            { quote: "我愿意和你一起面对所有的困难，包括我们之间的争吵。", author: "—— 心灵告白" },
+            { quote: "亲爱的，我知道我有时候很固执，但我真的很爱你。", author: "—— 爱的心声" },
+            { quote: "争吵让我明白，我有多么害怕失去你。", author: "—— 情感语录" },
+            { quote: "我们的爱比任何争吵都要强大。", author: "—— 爱情箴言" },
+            { quote: "给我一个机会，让我证明我有多爱你。", author: "—— 暖心告白" },
+            { quote: "我会努力变得更好，为了你，为了我们的爱情。", author: "—— 真诚告白" },
+            { quote: "亲爱的，让我们忘记争吵，重新开始这一天。", author: "—— 爱的承诺" },
+            { quote: "我珍惜我们的每一刻，包括争吵后的和好。", author: "—— 爱情语录" },
+            { quote: "爱情不是没有争吵，而是争吵后依然选择相爱。", author: "—— 暖心话语" },
+            { quote: "我愿意倾听你的想法，理解你的感受。", author: "—— 爱的告白" },
+            { quote: "亲爱的，我错了，请原谅我。", author: "—— 情感箴言" },
+            { quote: "我们是一个团队，应该一起解决问题，而不是互相指责。", author: "—— 真心告白" },
+            { quote: "争吵让我更加了解你的内心，我会更加珍惜。", author: "—— 爱情智慧" },
+            { quote: "我会记住这次争吵的教训，下次做得更好。", author: "—— 温暖告白" },
+            { quote: "亲爱的，你的笑容比任何争吵都重要。", author: "—— 星际爱情" },
+            { quote: "我们的爱会因为这次争吵而变得更加深刻。", author: "—— 爱的力量" },
+            { quote: "让我们用拥抱代替争吵，用爱代替分歧。", author: "—— 完美爱情" },
+            { quote: "我相信我们的爱情能够战胜一切困难。", author: "—— 牵手约定" },
+            { quote: "亲爱的，我会一直站在你身边，无论发生什么。", author: "—— 和好誓言" },
+            { quote: "争吵让我明白，我有多么在乎你。", author: "—— 爱情感悟" },
+            { quote: "我们的未来比现在的争吵更重要。", author: "—— 心灵告白" },
+            { quote: "亲爱的，让我们一起成长，一起变得更好。", author: "—— 爱的心声" },
+            { quote: "我会更加包容你的缺点，就像你包容我的一样。", author: "—— 情感语录" },
+            { quote: "争吵是暂时的，我们的爱是永恒的。", author: "—— 爱情箴言" },
+            { quote: "亲爱的，我会用行动证明我的爱。", author: "—— 暖心告白" },
+            { quote: "我们的爱情故事还很长，这次争吵只是一个小插曲。", author: "—— 真诚告白" },
+            { quote: "我会更加理解你，支持你，爱护你。", author: "—— 爱的承诺" },
+            { quote: "亲爱的Bebby，我们的争吵只是暂时的乌云，阳光很快就会重现。", author: "—— 专属告白" },
+            { quote: "Bebby，我愿意放下我的骄傲，只为了拥抱你。", author: "—— 爱的心声" },
+            { quote: "亲爱的，即使我们吵架，我也感谢你出现在我的生命里。", author: "—— 感恩告白" },
+            { quote: "Bebby，你的幸福是我最大的心愿，我会为此努力。", author: "—— 心愿告白" },
+            { quote: "亲爱的，让我们把这次争吵当作我们爱情故事的一个小章节。", author: "—— 故事告白" },
+            { quote: "Bebby，我会更加耐心地倾听你的想法。", author: "—— 倾听告白" },
+            { quote: "亲爱的，我知道有时候我不够好，但我会努力变得更好。", author: "—— 成长告白" },
+            { quote: "Bebby，我们的爱就像星星，即使在黑暗中也会发光。", author: "—— 星空告白" },
+            { quote: "亲爱的，让我们一起创造更多美好的回忆，忘记今天的不愉快。", author: "—— 回忆告白" },
+            { quote: "Bebby，我会一直爱你，直到时间的尽头。", author: "—— 永恒告白" },
+            { quote: "亲爱的，你的每一个笑容都值得我珍惜。", author: "—— 珍惜告白" },
+            { quote: "Bebby，我愿意和你一起面对所有的风雨。", author: "—— 风雨告白" },
+            { quote: "亲爱的，让我们用理解和包容代替争吵。", author: "—— 包容告白" },
+            { quote: "Bebby，你是我生命中最重要的人，我不想失去你。", author: "—— 重要告白" },
+            { quote: "亲爱的，我会更加珍惜我们在一起的每一刻。", author: "—— 珍惜告白" },
+            { quote: "Bebby，我们的爱情就像酒，越陈越香。", author: "—— 美酒告白" },
+            { quote: "亲爱的，让我们一起走过人生的每一个春夏秋冬。", author: "—— 四季告白" },
+            { quote: "Bebby，我会一直牵着你的手，永不放开。", author: "—— 牵手告白" },
+            { quote: "亲爱的，你的幸福就是我的幸福。", author: "—— 幸福告白" },
+            { quote: "Bebby，我会用我的一生来爱你、保护你。", author: "—— 保护告白" },
+            { quote: "亲爱的，让我们一起构建我们的未来。", author: "—— 未来告白" },
+            { quote: "Bebby，你是我生命中最美的风景。", author: "—— 风景告白" },
+            { quote: "亲爱的，我会更加信任你、理解你。", author: "—— 信任告白" },
+            { quote: "Bebby，我们的爱会战胜一切困难。", author: "—— 胜利告白" },
+            { quote: "亲爱的，让我们一起学习如何更好地相爱。", author: "—— 学习告白" },
+            { quote: "Bebby，你是我生命中的阳光，照亮我的每一天。", author: "—— 阳光告白" },
+            { quote: "亲爱的，我会更加关心你、体贴你。", author: "—— 关心告白" },
+            { quote: "Bebby，我们的爱情就像花朵，需要用心呵护。", author: "—— 花朵告白" },
+            { quote: "亲爱的，让我们一起变老，一起看夕阳。", author: "—— 夕阳告白" },
+            { quote: "Bebby，我会一直支持你的梦想和追求。", author: "—— 支持告白" },
+            { quote: "亲爱的，你的每一个想法都很重要。", author: "—— 重要告白" },
+            { quote: "Bebby，我们的爱就像海洋，深邃而宽广。", author: "—— 海洋告白" },
+            { quote: "亲爱的，让我们一起面对生活中的挑战。", author: "—— 挑战告白" },
+            { quote: "Bebby，你是我生命中最珍贵的礼物。", author: "—— 礼物告白" },
+            { quote: "亲爱的，我会更加坦诚地和你沟通。", author: "—— 坦诚告白" },
+            { quote: "Bebby，我们的爱情就像星星，永远不会熄灭。", author: "—— 星星告白" },
+            { quote: "亲爱的，让我们一起创造更多的第一次。", author: "—— 第一次告白" },
+            { quote: "Bebby，我会一直为你加油、为你鼓掌。", author: "—— 加油告白" },
+            { quote: "亲爱的，你的每一个优点我都很欣赏。", author: "—— 欣赏告白" },
+            { quote: "Bebby，我们的爱就像春天，充满生机和希望。", author: "—— 春天告白" },
+            { quote: "亲爱的，让我们一起度过每一个重要的时刻。", author: "—— 时刻告白" },
+            { quote: "Bebby，我会一直陪伴在你身边。", author: "—— 陪伴告白" },
+            { quote: "亲爱的，你的每一个小情绪我都在乎。", author: "—— 在乎告白" },
+            { quote: "Bebby，我们的爱情就像一首歌，优美而动听。", author: "—— 歌曲告白" },
+            { quote: "亲爱的，让我们一起探索未知的世界。", author: "—— 探索告白" },
+            { quote: "Bebby，我会一直为我们的爱情努力。", author: "—— 努力告白" },
+            { quote: "亲爱的，你的每一个笑容都让我心动。", author: "—— 心动告白" },
+            { quote: "Bebby，我们的爱就像钻石，永恒而珍贵。", author: "—— 钻石告白" },
+            { quote: "亲爱的，让我们一起写下我们的爱情故事。", author: "—— 故事告白" },
+            { quote: "Bebby，我会一直爱你，无论发生什么。", author: "—— 无论告白" },
+            { quote: "亲爱的，你的每一个愿望我都想帮你实现。", author: "—— 愿望告白" },
+            { quote: "Bebby，我们的爱情就像月亮，温柔而美丽。", author: "—— 月亮告白" },
+            { quote: "亲爱的，让我们一起迎接每一个新的早晨。", author: "—— 早晨告白" },
+            { quote: "Bebby，我会一直珍惜我们的感情。", author: "—— 珍惜告白" },
+            { quote: "亲爱的，你的每一个拥抱都让我感到温暖。", author: "—— 温暖告白" },
+            { quote: "Bebby，我们的爱就像火焰，热烈而持久。", author: "—— 火焰告白" },
+            { quote: "亲爱的，让我们一起走过人生的每一个阶段。", author: "—— 阶段告白" },
+            { quote: "Bebby，我会一直信任你、尊重你。", author: "—— 信任告白" },
+            { quote: "亲爱的，你的每一个眼神都让我沉醉。", author: "—— 沉醉告白" },
+            { quote: "Bebby，我们的爱情就像天空，广阔而包容。", author: "—— 天空告白" },
+            { quote: "亲爱的，让我们一起创造一个美好的未来。", author: "—— 未来告白" },
+            { quote: "Bebby，我会一直爱你，直到永远。", author: "—— 永远告白" }
+        ];
+
+        // 优化的安慰语录加载函数 - 分批加载避免性能问题
+        function loadHealingQuotes() {
+            const container = document.getElementById('healing-quotes');
+            if (!container) return;
+
+            // 清空容器
+            container.innerHTML = '';
+            
+            // 移除现有的加载更多按钮
+            const existingLoadMoreBtn = document.getElementById('load-more-btn');
+            if (existingLoadMoreBtn) {
+                existingLoadMoreBtn.remove();
+            }
+            
+            // 初始加载第一批
+            loadBatch(0, 10);
+        }
+        
+        // 加载更多语录
+        function loadMoreQuotes() {
+            const container = document.getElementById('healing-quotes');
+            if (!container) return;
+            
+            // 移除加载更多按钮
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            if (loadMoreBtn) {
+                loadMoreBtn.innerHTML = `
+                    <div class="flex items-center justify-center text-love-primary">
+                        <i class="fa fa-spinner fa-spin mr-2"></i>
+                        正在加载更多暖心语录...
+                    </div>
+                `;
+            }
+            
+            // 延迟一点时间再加载，让用户看到加载动画
+            setTimeout(() => {
+                // 直接调用loadBatch来加载下一批，而不是重新初始化
+                const batchSize = 10;
+                const startIndex = Math.floor(container.children.length / batchSize) * batchSize;
+                loadBatch(startIndex, batchSize);
+            }, 500);
+        }
+
+        // 加载指定批次的语录
+        function loadBatch(startIndex, batchSize) {
+            const container = document.getElementById('healing-quotes');
+            if (!container) return;
+            
+            const endIndex = Math.min(startIndex + batchSize, healingQuotes.length);
+            
+            if (startIndex >= healingQuotes.length) {
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                if (loadMoreBtn) {
+                    loadMoreBtn.innerHTML = `
+                        <div class="text-love-primary text-center">
+                            💝 所有暖心语录都在这里啦 ~
+                        </div>
+                    `;
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+                return;
+            }
+            
+            // 加载当前批次的语录
+            for (let i = startIndex; i < endIndex; i++) {
+                const item = healingQuotes[i];
+                const quoteCard = document.createElement('div');
+                quoteCard.className = 'bg-white rounded-xl shadow-lg p-6 hover-scale animate-fade-in';
+                quoteCard.style.animationDelay = `${(i - startIndex) * 0.1}s`;
+                
+                quoteCard.innerHTML = `
+                    <div class="text-love-primary text-4xl mb-4">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4 italic">${item.quote}</p>
+                    <p class="text-love-secondary text-sm">${item.author}</p>
+                `;
+                
+                container.appendChild(quoteCard);
+            }
+            
+            // 如果还有更多语录，显示加载更多按钮
+            if (endIndex < healingQuotes.length) {
+                let loadMoreBtn = document.getElementById('load-more-btn');
+                if (!loadMoreBtn) {
+                    loadMoreBtn = document.createElement('div');
+                    loadMoreBtn.id = 'load-more-btn';
+                    loadMoreBtn.className = 'col-span-1 md:col-span-2 text-center py-8';
+                    loadMoreBtn.innerHTML = `
+                        <button onclick="loadMoreQuotes()" 
+                                class="bg-gradient-love text-white px-8 py-3 rounded-full 
+                                       hover:shadow-lg transition-all duration-300 
+                                       transform hover:-translate-y-1">
+                            <i class="fa fa-refresh mr-2"></i>加载更多暖心语录
+                        </button>
+                    `;
+                    container.parentNode.appendChild(loadMoreBtn);
+                } else {
+                    loadMoreBtn.innerHTML = `
+                        <button onclick="loadMoreQuotes()" 
+                                class="bg-gradient-love text-white px-8 py-3 rounded-full 
+                                       hover:shadow-lg transition-all duration-300 
+                                       transform hover:-translate-y-1">
+                            <i class="fa fa-refresh mr-2"></i>加载更多暖心语录
+                        </button>
+                    `;
+                }
+            } else {
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                if (loadMoreBtn) {
+                    loadMoreBtn.innerHTML = `
+                        <div class="text-love-primary text-center">
+                            💝 所有暖心语录都在这里啦 ~
+                        </div>
+                    `;
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        // 爱情诗句数组
+        const loveQuotes = [
+            {
+                quote: "情不知所起，一往而深",
+                author: "—— 汤显祖《牡丹亭》"
+            },
+            {
+                quote: "衣带渐宽终不悔，为伊消得人憔悴",
+                author: "—— 柳永《蝶恋花》"
+            },
+            {
+                quote: "相思相见知何日？此时此夜难为情",
+                author: "—— 李白《三五七言》"
+            },
+            {
+                quote: "愿得一人心，白首不相离",
+                author: "—— 卓文君《白头吟》"
+            },
+            {
+                quote: "在天愿作比翼鸟，在地愿为连理枝",
+                author: "—— 白居易《长恨歌》"
+            },
+            {
+                quote: "春蚕到死丝方尽，蜡炬成灰泪始干",
+                author: "—— 李商隐《无题》"
+            },
+            {
+                quote: "执子之手，与子偕老",
+                author: "—— 《诗经·击鼓》"
+            },
+            {
+                quote: "问世间情为何物，直教人生死相许",
+                author: "—— 元好问《摸鱼儿》"
+            },
+            {
+                quote: "山无陵，江水为竭，冬雷震震，夏雨雪，天地合，乃敢与君绝",
+                author: "—— 《上邪》"
+            },
+            {
+                quote: "相思树底说相思，思郎恨郎郎不知",
+                author: "—— 梁启超《台湾竹枝词》"
+            }
+        ];
+
+        // 随机选择诗句
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * loveQuotes.length);
+            return loveQuotes[randomIndex];
+        }
+
+        // 显示随机诗句
+        function showRandomQuote() {
+            const quoteElement = document.getElementById('random-quote');
+            const authorElement = document.getElementById('random-author');
+            
+            if (quoteElement && authorElement) {
+                const randomQuote = getRandomQuote();
+                
+                // 添加淡入淡出动画
+                quoteElement.style.opacity = '0';
+                authorElement.style.opacity = '0';
+                
+                setTimeout(() => {
+                    quoteElement.textContent = `"${randomQuote.quote}"`;
+                    authorElement.textContent = randomQuote.author;
+                    
+                    quoteElement.style.transition = 'opacity 0.5s ease-in-out';
+                    authorElement.style.transition = 'opacity 0.5s ease-in-out';
+                    
+                    quoteElement.style.opacity = '1';
+                    authorElement.style.opacity = '1';
+                }, 300);
+            }
+        }
+
+        // 倒计时功能
+        function updateCountdown() {
+            const startDate = new Date('2022-06-01T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days-count').textContent = days;
+            document.getElementById('hours-count').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes-count').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds-count').textContent = seconds.toString().padStart(2, '0');
+            
+            // 更新重要日期天数
+            updateImportantDates();
+        }
+        
+        // 更新重要日期
+        function updateImportantDates() {
+            const now = new Date();
+            
+            // 第一次相遇
+            const firstMeetDate = new Date('2022-06-01T00:00:00');
+            const firstMeetDiff = Math.floor((now - firstMeetDate) / (1000 * 60 * 60 * 24));
+            document.getElementById('first-meet-days').textContent = firstMeetDiff + '天';
+            
+            // 确定关系
+            const relationshipDate = new Date('2022-09-20T00:00:00');
+            const relationshipDiff = Math.floor((now - relationshipDate) / (1000 * 60 * 60 * 24));
+            document.getElementById('relationship-days').textContent = relationshipDiff + '天';
+            
+
+        }
+        
+        // 添加自定义日期
+        // 加载自定义日期
+        function loadCustomDates() {
+            try {
+                // 清除现有的自定义日期存储，只保留系统默认的两个日期
+                localStorage.removeItem('customLoveDates');
+                
+                // 可以在这里添加其他初始化逻辑
+            } catch (error) {
+                console.error('初始化日期失败:', error);
+            }
+        }
+        
+// 保存功能已移除
+        
+// 删除功能已移除
+        
+        
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示首页
+            showPage('home');
+            showRandomQuote();
+            updateCountdown();
+            updateImportantDates();
+            loadMessages();
+            setInterval(updateCountdown, 1000);
+            setInterval(showRandomQuote, 5000);
+        });
+        
+        // 页面切换函数
+        function showPage(pageId) {
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden');
+            });
+
+            // 显示目标页面
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                }, 100);
+
+                // 如果是吵架解药馆页面，加载语录
+                if (pageId === 'healing') {
+                    loadHealingQuotes();
+                }
+            }
+
+            // 更新导航按钮状态
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-love-primary');
+                btn.classList.add('text-gray-600');
+            });
+
+            const activeBtn = document.querySelector(`button[onclick="showPage('${pageId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600');
+                activeBtn.classList.add('text-love-primary');
+            }
+        }
+
+        // 移动端菜单切换
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+        
+        // 个性化心动密语
+        function personalizeLetter() {
+            const name = document.getElementById('name-input').value || '宝贝';
+            const meet = document.getElementById('meet-input').value || '那天阳光很好，你穿着我最喜欢的颜色，笑容如阳光般温暖';
+            const memories = document.getElementById('memories-input').value || '一起看日出日落，一起旅行，一起度过的每个平凡却温馨的日子';
+            const confession = document.getElementById('confession-input').value || '我深深地爱着你';
+            
+            // 更新心动密语内容
+            document.getElementById('letter-name').textContent = name;
+            document.getElementById('letter-name-2').textContent = name;
+            document.getElementById('first-meet').textContent = meet;
+            document.getElementById('memories').textContent = memories;
+            document.getElementById('confession').textContent = confession;
+            document.getElementById('promise-name').textContent = name;
+            
+            showNotification('心动密语已更新！', 'success');
+        }
+        
+        // 复制心动密语
+        function copyLetter() {
+            const letterContent = document.querySelector('#letter .bg-white').innerText;
+            navigator.clipboard.writeText(letterContent).then(() => {
+                showNotification('已复制到剪贴板！', 'success');
+            }).catch(() => {
+                showNotification('复制失败，请手动复制', 'error');
+            });
+        }
+        
+        // 下载心动密语
+        function downloadLetter() {
+            const letterContent = document.querySelector('#letter .bg-white').innerText;
+            const blob = new Blob([letterContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '爱的告白信.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('心动密语下载成功！', 'success');
+        }
+        
+        // 分享心动密语
+        function shareLetter() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '爱的告白信',
+                    text: '我为你写了一封爱的告白信',
+                    url: window.location.href
+                }).then(() => {
+                    showNotification('分享成功！', 'success');
+                }).catch(() => {
+                    showNotification('分享失败', 'error');
+                });
+            } else {
+                // 复制链接到剪贴板
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showNotification('链接已复制到剪贴板，请手动分享', 'info');
+                });
+            }
+        }
+        
+
+        
+        // 显示通知
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const text = document.getElementById('notification-text');
+            
+            // 设置文本
+            text.textContent = message;
+            
+            // 设置图标和颜色
+            switch(type) {
+                case 'success':
+                    icon.innerHTML = '<i class="fa fa-check-circle text-green-500 text-xl"></i>';
+                    break;
+                case 'error':
+                    icon.innerHTML = '<i class="fa fa-times-circle text-red-500 text-xl"></i>';
+                    break;
+                case 'info':
+                default:
+                    icon.innerHTML = '<i class="fa fa-info-circle text-blue-500 text-xl"></i>';
+                    break;
+            }
+            
+            // 显示通知
+            notification.classList.remove('translate-x-full');
+            
+            // 3秒后隐藏
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+            }, 3000);
+        }
+        
+        // 留言板功能
+        let currentRole = 'me';
+        
+        function selectRole(role) {
+            currentRole = role;
+            const btnMe = document.getElementById('role-me');
+            const btnPartner = document.getElementById('role-partner');
+            
+            if (role === 'me') {
+                btnMe.className = 'flex-1 py-3 px-6 bg-love-primary text-white rounded-full font-medium hover:bg-love-primary/90 transition-all-300';
+                btnMe.innerHTML = '<i class="fa fa-heart mr-2"></i> Dison';
+                btnPartner.className = 'flex-1 py-3 px-6 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300 transition-all-300';
+                btnPartner.innerHTML = '<i class="fa fa-heart-o mr-2"></i> Bebby';
+            } else {
+                btnPartner.className = 'flex-1 py-3 px-6 bg-love-secondary text-white rounded-full font-medium hover:bg-love-secondary/90 transition-all-300';
+                btnPartner.innerHTML = '<i class="fa fa-heart mr-2"></i> Bebby';
+                btnMe.className = 'flex-1 py-3 px-6 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-300 transition-all-300';
+                btnMe.innerHTML = '<i class="fa fa-heart-o mr-2"></i> Dison';
+            }
+        }
+        
+        function addMessage() {
+            const messageInput = document.getElementById('message-input');
+            const messageText = messageInput.value.trim();
+            
+            if (!messageText) {
+                showNotification('请输入留言内容', 'error');
+                return;
+            }
+            
+            const messageList = document.getElementById('message-list');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'bg-white rounded-2xl shadow-lg p-6 hover-scale animate-fade-in';
+            
+            if (currentRole === 'me') {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-heart text-love-primary text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-800">Dison</h4>
+                                <span class="text-sm text-gray-500">${timeString}</span>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">${messageText}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-heart text-love-secondary text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-gray-800">Bebby</h4>
+                                <span class="text-sm text-gray-500">${timeString}</span>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">${messageText}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            messageList.insertBefore(messageDiv, messageList.firstChild);
+            messageInput.value = '';
+            
+            // 保存到本地存储
+            saveMessages();
+            
+            showNotification('留言发送成功！', 'success');
+        }
+        
+        function saveMessages() {
+            const messageList = document.getElementById('message-list');
+            localStorage.setItem('loveMessages', messageList.innerHTML);
+        }
+        
+        function loadMessages() {
+            const savedMessages = localStorage.getItem('loveMessages');
+            if (savedMessages) {
+                document.getElementById('message-list').innerHTML = savedMessages;
+            }
+        }
+        
+        // 页面加载时加载保存的留言
+        window.addEventListener('load', loadMessages);
+        
+        // 键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            // ESC键关闭菜单
+            if (e.key === 'Escape') {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+            
+            // Ctrl/Cmd + Enter 发送留言
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                if (document.getElementById('message').classList.contains('active')) {
+                    addMessage();
+                }
+            }
+        });
+        
+        // 爱情默契大挑战游戏功能
+        let currentGame = null;
+        let quizData = {
+            currentQuestion: 0,
+            score: 0,
+            questions: [
+                {
+                    question: "你们第一次见面的地方是？",
+                    options: ["咖啡厅", "公园", "朋友聚会", "工作场合"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Bebby最喜欢的颜色是？",
+                    options: ["粉色", "紫色", "蓝色", "绿色"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "你们第一次约会看的电影类型是？",
+                    options: ["爱情片", "喜剧片", "恐怖片", "动作片"],
+                    correctAnswer: 0
+                },
+                {
+                    question: "Bebby最喜欢的食物是？",
+                    options: ["火锅", "寿司", "披萨", "冰淇淋"],
+                    correctAnswer: 3
+                },
+                {
+                    question: "你们在一起的纪念日是哪一天？",
+                    options: ["情人节", "生日", "相识纪念日", "特殊节日"],
+                    correctAnswer: 2
+                }
+            ]
+        };
+        
+        let memoryGameData = {
+            cards: [],
+            flippedCards: [],
+            matchedPairs: 0,
+            canFlip: true
+        };
+        
+        let drawingGameData = {
+            words: ["爱心", "吻", "花", "牵手", "拥抱", "星星", "月亮", "彩虹"],
+            currentWordIndex: 0,
+            timer: 60,
+            timerInterval: null
+        };
+        
+        let truthGameData = {
+            questions: [
+                "你觉得我们关系中最特别的地方是什么？",
+                "和Bebby在一起最让你开心的时刻是？",
+                "你最欣赏Bebby的哪个优点？",
+                "如果可以和Bebby一起去一个地方，你会选择哪里？",
+                "你觉得我们的未来会是什么样子的？",
+                "Bebby做过最让你感动的事情是？",
+                "你希望我们的关系如何变得更好？",
+                "和Bebby在一起学到了什么？"
+            ]
+        };
+        
+        // 开始游戏
+        function startGame(gameType) {
+            currentGame = gameType;
+            
+            // 隐藏所有游戏界面
+            document.getElementById('game-selection').classList.add('hidden');
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('memory-game').classList.add('hidden');
+            document.getElementById('drawing-game').classList.add('hidden');
+            document.getElementById('truth-game').classList.add('hidden');
+            document.getElementById('game-result').classList.add('hidden');
+            
+            // 显示选中的游戏
+            document.getElementById(gameType + '-game').classList.remove('hidden');
+            
+            // 初始化游戏
+            switch(gameType) {
+                case 'quiz':
+                    initQuizGame();
+                    break;
+                case 'memory':
+                    initMemoryGame();
+                    break;
+                case 'drawing':
+                    initDrawingGame();
+                    break;
+                case 'truth':
+                    initTruthGame();
+                    break;
+            }
+        }
+        
+        // 返回游戏选择
+        function backToGameSelection() {
+            // 停止所有游戏定时器
+            if (drawingGameData.timerInterval) {
+                clearInterval(drawingGameData.timerInterval);
+                drawingGameData.timerInterval = null;
+            }
+            
+            // 显示游戏选择界面
+            document.getElementById('game-selection').classList.remove('hidden');
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('memory-game').classList.add('hidden');
+            document.getElementById('drawing-game').classList.add('hidden');
+            document.getElementById('truth-game').classList.add('hidden');
+            document.getElementById('game-result').classList.add('hidden');
+            
+            currentGame = null;
+        }
+        
+        // ===== 默契问答游戏 =====
+        function initQuizGame() {
+            quizData.currentQuestion = 0;
+            quizData.score = 0;
+            showQuizQuestion();
+        }
+        
+        function showQuizQuestion() {
+            const question = quizData.questions[quizData.currentQuestion];
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-question-number').textContent = quizData.currentQuestion + 1;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option py-3 px-4 border border-gray-300 rounded-lg hover:border-love-primary hover:bg-love-primary/5 transition-all-300';
+                button.textContent = option;
+                button.onclick = () => selectQuizAnswer(button, index);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('quiz-next-btn').disabled = true;
+            document.getElementById('quiz-next-btn').classList.add('opacity-50');
+        }
+        
+        function selectQuizAnswer(button, index) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.remove('border-love-primary', 'bg-love-primary/5');
+            });
+            
+            const correctAnswer = quizData.questions[quizData.currentQuestion].correctAnswer;
+            
+            if (index === correctAnswer) {
+                button.classList.add('border-green-500', 'bg-green-50');
+                quizData.score++;
+                showNotification('回答正确！', 'success');
+            } else {
+                button.classList.add('border-red-500', 'bg-red-50');
+                options[correctAnswer].classList.add('border-green-500', 'bg-green-50');
+                showNotification('回答错误', 'error');
+            }
+            
+            document.getElementById('quiz-next-btn').disabled = false;
+            document.getElementById('quiz-next-btn').classList.remove('opacity-50');
+        }
+        
+        function nextQuizQuestion() {
+            quizData.currentQuestion++;
+            
+            if (quizData.currentQuestion < quizData.questions.length) {
+                showQuizQuestion();
+            } else {
+                showGameResult('默契问答', quizData.score, quizData.questions.length);
+            }
+        }
+        
+        // ===== 记忆翻牌游戏 =====
+        function initMemoryGame() {
+            memoryGameData.cards = [];
+            memoryGameData.flippedCards = [];
+            memoryGameData.matchedPairs = 0;
+            memoryGameData.canFlip = true;
+            
+            // 创建卡片数据
+            const cardImages = ['❤️', '💕', '💋', '🌹', '⭐', '🌙', '🌈', '🎈', '🎁', '🎀', '💎', '🎯'];
+            const pairs = [...cardImages, ...cardImages];
+            
+            // 随机打乱
+            for (let i = pairs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+            }
+            
+            memoryGameData.cards = pairs.map((image, index) => ({
+                id: index,
+                image: image,
+                isFlipped: false,
+                isMatched: false
+            }));
+            
+            renderMemoryBoard();
+            document.getElementById('memory-pairs').textContent = '0';
+        }
+        
+        function renderMemoryBoard() {
+            const board = document.getElementById('memory-board');
+            board.innerHTML = '';
+            
+            memoryGameData.cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card aspect-square bg-gray-100 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-all-300';
+                cardElement.dataset.cardId = card.id;
+                
+                if (card.isFlipped || card.isMatched) {
+                    cardElement.innerHTML = `<span class="text-3xl">${card.image}</span>`;
+                    if (card.isMatched) {
+                        cardElement.classList.add('bg-love-primary/10', 'border-2', 'border-love-primary');
+                    }
+                } else {
+                    cardElement.innerHTML = '<i class="fa fa-question text-gray-400 text-2xl"></i>';
+                }
+                
+                if (!card.isMatched) {
+                    cardElement.addEventListener('click', () => flipMemoryCard(card.id));
+                }
+                
+                board.appendChild(cardElement);
+            });
+        }
+        
+        function flipMemoryCard(cardId) {
+            if (!memoryGameData.canFlip) return;
+            
+            const card = memoryGameData.cards.find(c => c.id === cardId);
+            if (!card || card.isFlipped || card.isMatched) return;
+            
+            card.isFlipped = true;
+            memoryGameData.flippedCards.push(card);
+            
+            renderMemoryBoard();
+            
+            if (memoryGameData.flippedCards.length === 2) {
+                memoryGameData.canFlip = false;
+                
+                setTimeout(() => {
+                    const [card1, card2] = memoryGameData.flippedCards;
+                    
+                    if (card1.image === card2.image) {
+                        card1.isMatched = true;
+                        card2.isMatched = true;
+                        memoryGameData.matchedPairs++;
+                        document.getElementById('memory-pairs').textContent = memoryGameData.matchedPairs;
+                        showNotification('配对成功！', 'success');
+                        
+                        if (memoryGameData.matchedPairs === memoryGameData.cards.length / 2) {
+                            setTimeout(() => {
+                                showGameResult('记忆翻牌', memoryGameData.matchedPairs, memoryGameData.cards.length / 2);
+                            }, 1000);
+                        }
+                    } else {
+                        card1.isFlipped = false;
+                        card2.isFlipped = false;
+                    }
+                    
+                    memoryGameData.flippedCards = [];
+                    memoryGameData.canFlip = true;
+                    renderMemoryBoard();
+                }, 1000);
+            }
+        }
+        
+        function resetMemoryGame() {
+            initMemoryGame();
+        }
+        
+        // ===== 你画我猜游戏 =====
+        function initDrawingGame() {
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置画布尺寸
+            canvas.width = canvas.offsetWidth * 2;
+            canvas.height = canvas.offsetHeight * 2;
+            ctx.scale(2, 2);
+            
+            // 清空画布
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+            
+            // 设置默认画笔
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#FF6B8B';
+            
+            // 随机选择词语
+            drawingGameData.currentWordIndex = Math.floor(Math.random() * drawingGameData.words.length);
+            document.getElementById('drawing-word').textContent = drawingGameData.words[drawingGameData.currentWordIndex];
+            
+            // 开始计时器
+            drawingGameData.timer = 60;
+            document.getElementById('drawing-timer').textContent = drawingGameData.timer;
+            
+            if (drawingGameData.timerInterval) {
+                clearInterval(drawingGameData.timerInterval);
+            }
+            
+            drawingGameData.timerInterval = setInterval(() => {
+                drawingGameData.timer--;
+                document.getElementById('drawing-timer').textContent = drawingGameData.timer;
+                
+                if (drawingGameData.timer <= 0) {
+                    clearInterval(drawingGameData.timerInterval);
+                    nextDrawingWord();
+                }
+            }, 1000);
+            
+            // 绘制功能
+            let isDrawing = false;
+            let lastX = 0;
+            let lastY = 0;
+            
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                lastX = (e.touches[0].clientX - rect.left) * 2;
+                lastY = (e.touches[0].clientY - rect.top) * 2;
+                isDrawing = true;
+            });
+            
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (isDrawing) {
+                    const rect = canvas.getBoundingClientRect();
+                    const currentX = (e.touches[0].clientX - rect.left) * 2;
+                    const currentY = (e.touches[0].clientY - rect.top) * 2;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(lastX, lastY);
+                    ctx.lineTo(currentX, currentY);
+                    ctx.stroke();
+                    
+                    lastX = currentX;
+                    lastY = currentY;
+                }
+            });
+            
+            canvas.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                isDrawing = false;
+            });
+            
+            function startDrawing(e) {
+                isDrawing = true;
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.stroke();
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            function stopDrawing() {
+                isDrawing = false;
+            }
+        }
+        
+        function setDrawingColor(color) {
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.strokeStyle = color;
+        }
+        
+        function clearDrawingCanvas() {
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+        }
+        
+        function nextDrawingWord() {
+            // 停止当前计时器
+            if (drawingGameData.timerInterval) {
+                clearInterval(drawingGameData.timerInterval);
+                drawingGameData.timerInterval = null;
+            }
+            
+            // 清空画布
+            clearDrawingCanvas();
+            
+            // 随机选择新词语
+            drawingGameData.currentWordIndex = Math.floor(Math.random() * drawingGameData.words.length);
+            document.getElementById('drawing-word').textContent = drawingGameData.words[drawingGameData.currentWordIndex];
+            
+            // 重新开始计时
+            drawingGameData.timer = 60;
+            document.getElementById('drawing-timer').textContent = drawingGameData.timer;
+            
+            drawingGameData.timerInterval = setInterval(() => {
+                drawingGameData.timer--;
+                document.getElementById('drawing-timer').textContent = drawingGameData.timer;
+                
+                if (drawingGameData.timer <= 0) {
+                    clearInterval(drawingGameData.timerInterval);
+                    nextDrawingWord();
+                }
+            }, 1000);
+        }
+        
+        // ===== 真心话游戏 =====
+        function initTruthGame() {
+            showRandomTruthQuestion();
+        }
+        
+        function showRandomTruthQuestion() {
+            const randomIndex = Math.floor(Math.random() * truthGameData.questions.length);
+            document.getElementById('truth-question').textContent = truthGameData.questions[randomIndex];
+        }
+        
+        function nextTruthQuestion() {
+            showRandomTruthQuestion();
+            showNotification('新的问题已生成！', 'info');
+        }
+        
+        // ===== 游戏结果 =====
+        function showGameResult(gameName, score, total) {
+            // 隐藏当前游戏
+            document.getElementById(currentGame + '-game').classList.add('hidden');
+            
+            // 显示结果界面
+            document.getElementById('game-result').classList.remove('hidden');
+            
+            const percentage = Math.round((score / total) * 100);
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = '太棒了！你们的默契度超高！';
+            } else if (percentage >= 60) {
+                message = '不错哦！你们很了解彼此！';
+            } else {
+                message = '继续加油，增进彼此的了解！';
+            }
+            
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-score').textContent = percentage;
+            document.getElementById('result-progress').style.width = percentage + '%';
+            
+            // 保存记录
+            saveGameRecord(gameName, score, total);
+        }
+        
+        function saveGameRecord(gameName, score, total) {
+            let records = JSON.parse(localStorage.getItem('loveGameRecords') || '[]');
+            records.push({
+                game: gameName,
+                score: score,
+                total: total,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('loveGameRecords', JSON.stringify(records));
+        }
+        
+        function loadGameRecords() {
+            const records = JSON.parse(localStorage.getItem('loveGameRecords') || '[]');
+            const container = document.getElementById('game-records');
+            
+            if (records.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">还没有游戏记录，快来挑战吧！</p>';
+                return;
+            }
+            
+            // 显示最近的记录
+            const recentRecords = records.slice(-5).reverse();
+            container.innerHTML = '';
+            
+            recentRecords.forEach(record => {
+                const percentage = Math.round((record.score / record.total) * 100);
+                const recordElement = document.createElement('div');
+                recordElement.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                recordElement.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fa fa-trophy text-yellow-500 mr-3"></i>
+                        <span>${record.game}</span>
+                    </div>
+                    <div class="font-semibold text-love-primary">${record.score}/${record.total}</div>
+                `;
+                container.appendChild(recordElement);
+            });
+        }
+        
+        // 页面加载时加载游戏记录
+        window.addEventListener('load', loadGameRecords);
+    </script>
+
+</body></html>
